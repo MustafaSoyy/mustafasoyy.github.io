@@ -1,0 +1,6 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Forecast · Mustafa Soy</title><link rel="stylesheet" href="style.css">
+<body><nav><a href="./">MS<span style="color:var(--accent)">.</span></a><a href="index.html#work" data-en="Projects">Projeler</a><button id="lang">EN</button><button id="mode" aria-label="Tema / Theme">◐</button></nav>
+<main class="app"><h1>City Forecast</h1><p data-en="Select a city to see daily lows, highs and precipitation probability.">Günlük en düşük ve en yüksek sıcaklıklarla yağış olasılığını görmek için şehir seç.</p>
+<div class="row"><select aria-label="Şehir / City"><option>Konya</option><option>Kayseri</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option></select><button id="load" class="primary" data-en="Get forecast">Tahmini getir</button><button id="sample" data-en="Demo data">Örnek veri</button></div>
+<p role="status"></p><div id="result" class="grid"></div><a href="https://open-meteo.com/">Weather data by Open-Meteo ↗</a></main><script src="theme.js"></script><script src="weather.js"></script></body></html>
