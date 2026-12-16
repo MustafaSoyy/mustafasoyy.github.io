@@ -13,11 +13,24 @@ function toggleTheme(dark) {
   document.body.classList.toggle('dark',dark)
   themeButton.setAttribute('aria-pressed',String(dark))
 }
-changeLanguage(localStorage.lang === 'en' ? 'en' : 'tr')
-toggleTheme(localStorage.theme ? localStorage.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
-langButton.onclick = () => changeLanguage(localStorage.lang = langButton.textContent.toLowerCase())
+// Keep the controls functional when browser storage is blocked.
+function preference(key) {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+function remember(key, value) {
+  try { localStorage.setItem(key, value) } catch { /* Session only */ }
+}
+changeLanguage(preference('lang') === 'en' ? 'en' : 'tr')
+const savedTheme = preference('theme')
+toggleTheme(savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+langButton.onclick = () => {
+  const code = langButton.textContent.toLowerCase()
+  changeLanguage(code)
+  remember('lang', code)
+}
 themeButton.onclick = () => {
-  toggleTheme(!document.body.classList.contains('dark'))
-  localStorage.theme = document.body.classList.contains('dark') ? 'dark' : 'light'
+  const dark = !document.body.classList.contains('dark')
+  toggleTheme(dark)
+  remember('theme', dark ? 'dark' : 'light')
 }
 const tr = (a,b) => document.documentElement.lang === 'tr' ? a : b
