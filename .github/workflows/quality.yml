@@ -1,0 +1,55 @@
+name: Portfolio quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript syntax
+        run: |
+          for file in *.js; do node --check "$file"; done
+      - name: Validate local links and assets
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.paths = []
+              def handle_starttag(self, tag, attrs):
+                  for name, value in attrs:
+                      if name in ("src", "href") and value:
+                          self.paths.append(value)
+
+          # Project Pages sites are separate repositories, not local files.
+          project_sites = {"/tourbench/", "/corequeue/", "/pixelmill/", "/pathloom/", "/repro-note/", "/pocket-ledger/"}
+          missing = []
+          for page in Path(".").glob("*.html"):
+              parser = Links()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for url in parser.paths:
+                  parsed = urlsplit(url)
+                  if parsed.scheme or parsed.netloc or not parsed.path or parsed.path in project_sites:
+                      continue
+                  target = page.parent / unquote(parsed.path.lstrip("/"))
+                  if not target.exists():
+                      missing.append(f"{page}: {url}")
+          assert not missing, "\n".join(missing)
+          print("Local HTML links and assets verified.")
+          PY
