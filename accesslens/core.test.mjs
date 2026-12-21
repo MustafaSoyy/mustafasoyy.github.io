@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {rgb,contrast,suggest} from './core.mjs';
+test('black and white reach 21:1',()=>assert.equal(contrast('#000000','#ffffff'),21));
+test('identical colors reach 1:1',()=>assert.equal(contrast('#123456','#123456'),1));
+test('contrast is symmetric',()=>assert.equal(contrast('#aa5500','#ffffff'),contrast('#ffffff','#aa5500')));
+test('known gray ratio is below AA',()=>assert.ok(Math.abs(contrast('#777777','#ffffff')-4.478)<.002));
+test('suggestion reaches target',()=>assert.ok(contrast(suggest('#777777','#ffffff',4.5),'#ffffff')>=4.5));
+test('unreachable AAA is reported',()=>assert.equal(suggest('#777777','#777777',7),null));
+test('passing colors are preserved',()=>assert.equal(suggest('#000000','#ffffff',7),'#000000'));
+test('malformed HEX is rejected',()=>assert.throws(()=>rgb('bad')));
