@@ -44,10 +44,12 @@ document.querySelector('#load').onclick=async()=>{
     if(!response.ok) throw Error()
     const {daily:d}=await response.json()
     if(id!==version) return
-    if(d.time.length!==5) throw Error()
+    const fields=['time','temperature_2m_min','temperature_2m_max','precipitation_probability_max']
+    if(!d||!fields.every(k=>Array.isArray(d[k])&&d[k].length===5)) throw Error()
     rows=d.time.map((date,i)=>{
       const lo=d.temperature_2m_min[i], hi=d.temperature_2m_max[i], rain=d.precipitation_probability_max[i]
-      if(!Number.isFinite(lo)||!Number.isFinite(hi)||!(rain===null||Number.isFinite(rain))) throw Error()
+      if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T00:00:00Z'))||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date||!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi||!(rain===null||(Number.isFinite(rain)&&rain>=0&&rain<=100))) throw Error()
+      if(i>0&&date<=d.time[i-1]) throw Error()
       return [date,lo,hi,rain]
     })
     state='live'
