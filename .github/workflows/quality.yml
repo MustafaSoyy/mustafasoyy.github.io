@@ -55,3 +55,35 @@ jobs:
           assert not missing, "\n".join(missing)
           print("Local HTML links and assets verified.")
           PY
+      - name: Install browser test driver
+        run: python3 -m pip install playwright==1.51.0
+      - name: Check filters, language switching and responsive layout
+        shell: python
+        run: |
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from threading import Thread
+          from playwright.sync_api import sync_playwright
+
+          with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server:
+              Thread(target=server.serve_forever, daemon=True).start()
+              with sync_playwright() as pw:
+                  browser = pw.chromium.launch(channel='chrome')
+                  for width in (375, 1440):
+                      page = browser.new_page(viewport={'width': width, 'height': 850})
+                      page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='domcontentloaded')
+                      cards = page.locator('#work article:visible')
+                      total = cards.count()
+                      page.click('[data-group=mobile]')
+                      assert cards.locator('h3').all_text_contents() == ['Vakit Rehberi', 'Pocket Ledger']
+                      page.click('#lang')
+                      assert page.locator('html').get_attribute('lang') == 'en'
+                      assert cards.count() == 2
+                      for group in ('qa', 'algorithms', 'backend', 'web'):
+                          page.click(f'[data-group={group}]')
+                          assert 0 < cards.count() < total
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      page.click('[data-group=all]')
+                      assert cards.count() == total
+                      page.close()
+                  browser.close()
+              server.shutdown()
