@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - name: JavaScript syntax
         run: |
-          for file in *.js; do node --check "$file"; done
+          for file in *.js lab/*.js; do node --check "$file"; done
       - name: Test AccessLens contrast calculations
         run: node --test accesslens/core.test.mjs
       - name: Validate local links and assets
@@ -84,6 +84,24 @@ jobs:
                           assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                       page.click('[data-group=all]')
                       assert cards.count() == total
+                      page.goto(f'http://127.0.0.1:{server.server_port}/lab/')
+                      assert page.locator('#report > div').count() == 3
+                      page.fill('#left', '{"id": 1}')
+                      assert page.is_disabled('#download')
+                      page.fill('#right', '{"id": 2}')
+                      page.click('#run')
+                      assert page.locator('#report > div').count() == 0
+                      page.click('#csv')
+                      page.wait_for_selector('#key')
+                      assert page.locator('#report > div').count() == 3
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      with page.expect_download() as event:
+                          page.click('#download')
+                      import json
+                      assert json.loads(event.value.path().read_text())['flagged'] == 1
+                      page.click('#json')
+                      page.wait_for_selector('#right')
+                      assert page.input_value('#left') == '{"id": 1}'
                       page.close()
                   browser.close()
               server.shutdown()

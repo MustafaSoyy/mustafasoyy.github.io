@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Lab · Mustafa Soy</title>
+<meta name="description" content="Compare JSON responses and audit CSV data locally in your browser.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<nav><a href="../#work" data-en="← Portfolio">← Portföy</a><button id="lang">EN</button><button id="mode" aria-label="Tema / Theme">◐</button></nav>
+<main>
+<header><div class="label">MUSTAFA SOY / QA LAB</div>
+<h1 data-en="Data checks">Veri kontrolleri</h1>
+<p data-en="Edit the sample or paste your data. All checks run in this tab.">Örneği düzenle veya kendi verini yapıştır. Kontroller bu sekmede çalışır.</p></header>
+<div class="row toolbar">
+<button id="json" aria-pressed="true">Response Diff</button>
+<button id="csv" aria-pressed="false">Table Check</button>
+<a id="source" data-en="Source code ↗">Kaynak kod ↗</a>
+</div>
+<div id="inputs" class="grid">
+<label><span id="first"></span><textarea id="left" maxlength="200000" spellcheck="false"></textarea></label>
+<label id="second"><span data-en="New JSON">Yeni JSON</span><textarea id="right" maxlength="200000" spellcheck="false"></textarea></label>
+<div id="options" hidden>
+<label><span data-en="Delimiter">Ayırıcı</span><select id="delimiter"><option value=",">,</option><option value=";">;</option><option value="tab">Tab</option></select></label>
+<label><span data-en="Key column (defaults to first)">Anahtar sütun (varsayılan ilk sütun)</span><input id="key" type="text"></label>
+</div>
+</div>
+<div class="row actions">
+<button class="primary" id="run" data-en="Run checks">Kontrol et</button>
+<button id="example" data-en="Restore sample">Örneği yükle</button>
+<button id="download" data-en="Download JSON">JSON indir</button>
+</div>
+<section><h2 id="summary" role="status"></h2><div id="report"></div></section>
+</main>
+<script src="../theme.js"></script>
+<script src="response-diff.js"></script>
+<script src="table-check.js"></script>
+<script src="lab.js"></script>
+</body></html>

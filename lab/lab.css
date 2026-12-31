@@ -1,0 +1,18 @@
+body{max-width:1000px}
+header{padding:46px 0 8px}
+h1{font-size:clamp(38px,6vw,66px)}
+.toolbar{gap:8px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.toolbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toolbar a{margin-left:auto;font-size:15px}
+#inputs{margin:24px 0}
+label{display:block;min-width:0;font-weight:650}
+textarea,input,select{display:block;width:100%;margin-top:8px}
+textarea{box-sizing:border-box;min-height:220px;border:1px solid var(--line);border-radius:16px;padding:18px;resize:vertical;font:15px/1.6 ui-monospace,monospace;background:var(--card);color:var(--ink)}
+#options label+label{margin-top:22px}
+.actions{margin-bottom:32px}
+button:disabled{opacity:.55;cursor:default}
+section{padding:28px 0 56px}
+h2{font-size:26px;line-height:1.3;overflow-wrap:anywhere}
+#report>div{display:grid;grid-template-columns:1fr 2fr;gap:12px;padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+code{font-weight:bold;color:var(--accent)}
+@media(max-width:640px){.row{gap:8px}.toolbar a{margin:8px 0;width:100%}button{padding:10px;font-size:15px}textarea{min-height:150px}#report>div{grid-template-columns:1fr}}
