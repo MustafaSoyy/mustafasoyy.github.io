@@ -7,6 +7,8 @@ A responsive Turkish and English portfolio built with HTML, CSS and plain JavaSc
 - **Task Desk** uses IndexedDB for local task storage. It sorts by due date and filters by completion. Clearing site data removes the list.
 - **City Forecast** requests five daily forecasts from Open-Meteo for a selected city. No GPS permission or API key is needed. Demo mode uses explicitly labelled sample values.
 
+- **AccessLens** checks opaque color pairs against WCAG 2.2 contrast thresholds. Try the [live contrast checker](https://mustafasoyy.github.io/accesslens/) or run `node --test accesslens/core.test.mjs`.
+
 ## Local preview
 
 Run `python -m http.server 8000` from this directory and open http://localhost:8000. No build step is needed.
