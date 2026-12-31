@@ -78,7 +78,8 @@ function selectMode(next) {
   el('options').hidden = mode === 'json'
   el('source').href = 'https://github.com/MustafaSoyy/' + (mode === 'json' ? 'response-diff' : 'table-check')
   labelMode()
-  ;[el('left').value, el('right').value] = drafts[mode]
+  el('left').value = drafts[mode][0]
+  el('right').value = drafts[mode][1]
   run()
 }
 for (const key of Object.keys(samples)) {

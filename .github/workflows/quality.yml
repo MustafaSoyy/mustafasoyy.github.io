@@ -93,6 +93,8 @@ jobs:
                       assert page.locator('#report > div').count() == 0
                       page.click('#csv')
                       page.wait_for_selector('#key')
+                      assert page.is_hidden('#right')
+                      assert page.locator('#inputs textarea:visible').count() == 1
                       assert page.locator('#report > div').count() == 3
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                       with page.expect_download() as event:
@@ -101,6 +103,7 @@ jobs:
                       assert json.loads(event.value.path().read_text())['flagged'] == 1
                       page.click('#json')
                       page.wait_for_selector('#right')
+                      assert page.is_hidden('#options')
                       assert page.input_value('#left') == '{"id": 1}'
                       page.close()
                   browser.close()
