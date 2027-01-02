@@ -31,8 +31,12 @@
 <button class="primary" id="run" data-en="Run checks">Kontrol et</button>
 <button id="example" data-en="Restore sample">Örneği yükle</button>
 <button id="download" data-en="Download JSON">JSON indir</button>
+<button id="print" data-en="Print / PDF">Yazdır / PDF</button>
 </div>
 <section><h2 id="summary" role="status"></h2><div id="report"></div></section>
+<details><summary data-en="TestPilot · Recent checks">TestPilot · Son kontroller</summary>
+<p data-en="Last ten runs in this tab. Only counts and timestamps are kept.">Bu sekmedeki son on kontrol. Yalnızca sayılar ve zamanlar tutulur.</p><ol id="history"></ol>
+<a href="https://github.com/MustafaSoyy/response-diff#testpilot--timed-contract-check" data-en="Check endpoint latency from the command line ↗">Komut satırında API yanıt süresini ölç ↗</a></details>
 </main>
 <script src="../theme.js"></script>
 <script src="response-diff.js"></script>

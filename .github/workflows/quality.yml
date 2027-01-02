@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - name: JavaScript syntax
         run: |
-          for file in *.js lab/*.js; do node --check "$file"; done
+          for file in *.js lab/*.js interntrack/*.js; do node --check "$file"; done
       - name: Test AccessLens contrast calculations
         run: node --test accesslens/core.test.mjs
       - name: Validate local links and assets
@@ -105,6 +105,21 @@ jobs:
                       page.wait_for_selector('#right')
                       assert page.is_hidden('#options')
                       assert page.input_value('#left') == '{"id": 1}'
+                      assert page.locator('#history li').count() >= 2
+                      assert page.is_enabled('#print')
+                      page.goto(f'http://127.0.0.1:{server.server_port}/interntrack/')
+                      page.click('#sample')
+                      assert page.locator('#list article').count() == 3
+                      page.select_option('#filter',label='Mülakat')
+                      assert page.locator('#list article').count() == 1
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      page.click('#sample')
+                      page.click('#add')
+                      page.fill('[name=company]', 'Demo')
+                      page.fill('[name=role]', 'QA')
+                      page.click('#entry .primary')
+                      page.reload()
+                      assert 'Demo' in page.inner_text('#list')
                       page.close()
                   browser.close()
               server.shutdown()

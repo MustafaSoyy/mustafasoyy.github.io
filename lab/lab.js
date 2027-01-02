@@ -7,6 +7,8 @@ const samples = {
 }
 const drafts = {json: [...samples.json], csv: [...samples.csv]}
 let mode = location.hash === '#csv' ? 'csv' : 'json'
+let recent = []
+el('print').onclick = () => window.print()
 let result
 const reasons = {
   'Observed types changed': 'Veri tipi değişti',
@@ -34,11 +36,11 @@ function row(label, message) {
 }
 function invalidate() {
   result = null
-  el('download').disabled = true
+  el('print').disabled = el('download').disabled = true
   el('report').replaceChildren()
   el('summary').textContent = tr('Veriler değişti. Kontrol et düğmesine bas.', 'Data changed. Run the checks again.')
 }
-function run() {
+function run(record = true) {
   invalidate()
   try {
     const data = el('left').value
@@ -52,18 +54,32 @@ function run() {
       : tr('CSV verisini, ayırıcıyı ve sütun adını kontrol et. ', '') + error.message
     return
   }
-  el('download').disabled = false
+  el('print').disabled = el('download').disabled = false
   const entries = result.changes || result.issues
   el('summary').textContent = mode === 'json'
     ? tr(entries.length+' değişiklik · '+result.risks+' risk', entries.length+' changes · '+result.risks+' risks')
     : tr(result.records+' satır · '+result.flagged+' sorunlu satır', result.records+' rows · '+result.flagged+' flagged rows')
+  if (record) {
+    recent.unshift({mode, count: entries.length, risk: result.risks ?? result.flagged,
+      time: new Date().toLocaleTimeString()})
+    recent = recent.slice(0, 10)
+  }
+  el('history').replaceChildren()
+  for (const entry of recent) {
+    const li = document.createElement('li')
+    li.textContent = entry.time+' · '+entry.mode.toUpperCase()+' · '+entry.count+
+      tr(' bulgu · ', ' findings · ')+entry.risk+
+      (entry.mode==='json' ? tr(' risk', ' risks') : tr(' sorunlu satır', ' flagged rows'))
+    el('history').append(li)
+  }
   for (const item of entries.slice(0, 100)) {
     if (mode === 'csv') {
       row('#'+item.record+' · '+item.column, explain(item.reason))
     } else {
       const {before, after} = item.coverage || {}
       const detail = before ? before.present+'/'+before.total+' → '+after.present+'/'+after.total : item.before+' → '+item.after
-      row(item.path || '$', explain(item.reason)+' · '+detail)
+      const level = item.risk === 'risk' ? tr('Risk','Risk') : item.risk === 'review' ? tr('İncele','Review') : tr('Bilgi','Info')
+      row(item.path || '$', level+' · '+explain(item.reason)+' · '+detail)
     }
   }
   if (entries.length > 100) row('…', tr('Tam liste JSON dosyasında.', 'Download JSON for all findings.'))
@@ -111,7 +127,7 @@ el('download').onclick = () => {
 }
 window.refresh = () => {
   labelMode()
-  if (result) run()
+  if (result) run(false)
   else invalidate()
 }
 selectMode(mode)

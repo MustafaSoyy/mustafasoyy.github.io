@@ -22,3 +22,11 @@ Run `python -m http.server 8000` from this directory and open http://localhost:8
 1. Switch language and theme, then reload. Both choices should persist.
 2. Add two tasks with different dates. Verify the earlier date comes first. Complete one, filter, refresh and delete it.
 3. Choose a city and request data. Simulate a failed network request and verify that the error appears without silently replacing it with demo values.
+
+## InternTrack
+
+[Open the application tracker](https://mustafasoyy.github.io/interntrack/). Use the sample mode to filter three fictional applications. Exit the sample to save real records in this browser. No file uploads or account required. CSV and print exports reflect active filters. Import the ICS download into your calendar for a 30-minute reminder. Calendar alerts depend on the calendar client.
+
+## TestPilot in QA Lab
+
+Run the [samples](https://mustafasoyy.github.io/lab/), inspect severity labels and print a summary of the first 100 findings. The last ten counts remain in memory until reload. JSON downloads include all findings. [Timed CLI](https://github.com/MustafaSoyy/response-diff) · [CI browser checks](.github/workflows/quality.yml)

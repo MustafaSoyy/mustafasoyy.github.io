@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>InternTrack · Staj başvuruları</title>
+  <link rel="stylesheet" href="ui.css" />
+  <body>
+    <nav>
+      <a href="../">← Mustafa Soy</a><span>STAJ TAKİBİ &nbsp; / &nbsp; 01</span>
+    </nav>
+    <header>
+      <div>
+        <h1>Intern<span>Track</span></h1>
+        <p>Başvuruların, görüşmelerin ve sıradaki adımın.</p>
+      </div>
+      <button class="primary" id="add">＋ Başvuru ekle</button>
+    </header>
+    <section id="metrics"></section>
+    <main>
+      <div class="tools">
+        <input
+          type="search"
+          placeholder="Şirket veya pozisyon ara"
+          aria-label="Ara"
+          id="query"
+        /><select id="filter" aria-label="Durum filtresi">
+          <option value="">Tüm durumlar</option></select
+        ><button id="csv">Excel CSV ↓</button
+        ><button id="pdf">PDF / Yazdır</button>
+      </div>
+      <h2>Başvurular <small id="count"></small></h2>
+      <div id="list"></div>
+      <p role="status" id="notice"></p>
+      <button id="sample">Örnek verilerle dene</button>
+    </main>
+    <footer>
+      Kayıtlar yalnızca bu tarayıcıda saklanır. Site verileri silinirse kayıtlar
+      kaybolur. CV için yalnızca sürüm adı gir.
+    </footer>
+    <dialog>
+      <form id="entry">
+        <h2 id="title"></h2>
+        <label
+          >Şirket<input name="company" maxlength="70" required pattern=".*\S.*"
+        /></label>
+        <label
+          >Pozisyon<input name="role" required maxlength="80" pattern=".*\S.*"
+        /></label>
+        <label>Durum<select name="stage"></select></label>
+        <label
+          >Görüşme veya takip zamanı<input
+            name="when"
+            type="datetime-local"
+            min="2000-01-01T00:00"
+            max="2099-12-31T23:59"
+        /></label>
+        <label
+          >CV sürümü<input
+            name="cv"
+            maxlength="50"
+            placeholder="Örn. Backend EN v2"
+        /></label>
+        <label>Sonraki adım<input name="note" maxlength="180" /></label>
+        <div class="tools">
+          <button type="button" id="cancel">Vazgeç</button
+          ><button class="primary">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
