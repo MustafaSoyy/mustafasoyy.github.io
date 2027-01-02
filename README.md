@@ -30,3 +30,5 @@ Run `python -m http.server 8000` from this directory and open http://localhost:8
 ## TestPilot in QA Lab
 
 Run the [samples](https://mustafasoyy.github.io/lab/), inspect severity labels and print a summary of the first 100 findings. The last ten counts remain in memory until reload. JSON downloads include all findings. [Timed CLI](https://github.com/MustafaSoyy/response-diff) · [CI browser checks](.github/workflows/quality.yml)
+
+[InternTrack account edition](server/README.md) pairs React with a local FastAPI service and PostgreSQL. The public Pages demo uses local browser storage.
